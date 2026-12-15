@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-950: #070920;
+  --color-ink-900: #0b0e2e;
+  --color-ink-800: #11163f;
+  --color-ink-700: #1a2150;
+  --color-aqua: #38dcff;
+  --color-sun: #ffb43b;
+  --color-iris: #8087ff;
+  --color-mint: #2fd6a0;
+  --color-mist: #9aa3d1;
+  --color-paper: #f4f6ff;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply overflow-x-clip bg-ink-900 font-sans text-paper antialiased;
+    background-image: radial-gradient(rgba(154, 163, 209, 0.13) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  h1, h2, h3, h4 { @apply font-display; }
+  ::selection { background: var(--color-aqua); color: var(--color-ink-950); }
+  :focus-visible { outline: 2px solid var(--color-aqua); outline-offset: 3px; border-radius: 6px; }
+}
+
+@layer utilities {
+  .display-caps { @apply font-display font-extrabold uppercase leading-[0.95] tracking-tight; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.28em] text-sun; }
+  .card { @apply rounded-3xl border border-white/10 bg-ink-800/80 backdrop-blur-sm; }
+}
+
+/* ---------- motion ---------- */
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes slide-pop { from { opacity: 0; transform: translateX(28px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.anim-float { animation: float-y 6s ease-in-out infinite; }
+.anim-float-slow { animation: float-y 8s ease-in-out -2s infinite; }
+.anim-rise { animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.anim-slide { animation: slide-pop 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.anim-progress { transform-origin: left; animation: progress linear forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .anim-float, .anim-float-slow, .anim-rise, .anim-slide, .anim-progress { animation: none !important; }
+}
